@@ -66,7 +66,7 @@ Concurrency is job-specific; inspect each workflow's `concurrency.group` before 
 - `go`, `node`, `python`, `terraform`, `android`: workflow/job prefix, `working-directory`, `fold`, PR ref (run ID outside PRs).
 - `shell`: workflow/job prefix, `paths`, `fold`, PR ref (run ID outside PRs).
 - `hooks`: `hooks-prek`, `working-directory`, PR ref (run ID outside PRs).
-- `xcode`: workflow/job prefix, `working-directory`, `scheme`, `project`, PR ref (run ID outside PRs); only `pr-title` and `ci` also include `test-cmd`.
+- `xcode`: workflow/job prefix, `working-directory`, `scheme`, `project`, `test-cmd`, PR ref (run ID outside PRs).
 - Those groups cancel in-progress jobs only on `pull_request` events.
 - `tofu` plan: `tofu-plan`, `working-directory`, PR number or ref; cancels only on PRs. Apply: `tofu-state`, `working-directory`; never cancels in-progress apply.
 - `automerge`: PR number, always cancels the prior job. `review-label` has no concurrency group.
