@@ -88,7 +88,7 @@ jobs:
     timeout-minutes: 10
     runs-on: ${{ fromJSON(vars.RUNNER_LINUX_SMALL || vars.RUNNER_LINUX || '"ubuntu-latest"') }}
     concurrency:
-      group: xcode-changes-${{ inputs.working-directory }}-${{ inputs.scheme }}-${{ inputs.project }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+      group: xcode-changes-${{ inputs.working-directory }}-${{ inputs.scheme }}-${{ inputs.project }}-${{ inputs.test-cmd }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     outputs:
       code: ${{ steps.files.outputs.code }}
