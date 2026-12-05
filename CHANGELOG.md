@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.8.6](https://github.com/JakobMelchard/.github/compare/v2.8.5...v2.8.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **xcode:** key the changes concurrency group on test-cmd ([#293](https://github.com/JakobMelchard/.github/issues/293)) ([39412d0](https://github.com/JakobMelchard/.github/commit/39412d0523f78b917084f7a4c5cf2b524544c334))
+
 ## [2.8.5](https://github.com/JakobMelchard/.github/compare/v2.8.4...v2.8.5) (2026-11-27)
 
 
