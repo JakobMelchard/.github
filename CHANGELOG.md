@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.8.7](https://github.com/JakobMelchard/.github/compare/v2.8.6...v2.8.7) (2026-12-06)
+
+
+### Bug Fixes
+
+* **ai-review:** review once with deepseek and a 540s timeout ([#295](https://github.com/JakobMelchard/.github/issues/295)) ([31dfa2b](https://github.com/JakobMelchard/.github/commit/31dfa2b5c642957d9f1230e2a3def5536a7c651c))
+
 ## [2.8.6](https://github.com/JakobMelchard/.github/compare/v2.8.5...v2.8.6) (2026-12-04)
 
 
