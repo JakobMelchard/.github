@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.8.8](https://github.com/JakobMelchard/.github/compare/v2.8.7...v2.8.8) (2026-12-06)
+
+
+### Bug Fixes
+
+* **python:** cache uv only on github-hosted runners ([#297](https://github.com/JakobMelchard/.github/issues/297)) ([1988331](https://github.com/JakobMelchard/.github/commit/1988331d566d70c1d1dbe21e4e053a1d36ccad7e))
+
 ## [2.8.7](https://github.com/JakobMelchard/.github/compare/v2.8.6...v2.8.7) (2026-12-06)
 
 
