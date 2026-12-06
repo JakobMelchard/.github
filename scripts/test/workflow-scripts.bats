@@ -159,36 +159,36 @@ events() {
   [ "$(wc -l < "$T/gh.log")" -eq 2 ]
 }
 
-# review <first output> [second output]: run jm-ai-review with a fake uv answering in turn
+# review <output>: run jm-ai-review with a fake uv
 review() {
-  rm -f "$T/uv.log" "$T/models"
-  printf '%s' "$1" > "$T/r1"
-  printf '%s' "${2-}" > "$T/r2"
-  fake uv 'n=$(($(wc -l < "$T/uv.log"))); cat "$T/r$n"; env | grep -E "^CONFIG__MODEL=" >> "$T/models"'
-  export GITHUB_REPOSITORY=o/r PR_NUM=3 PR_URL=https://pr MODEL=m1 FALLBACK_MODEL=m2
+  : > "$T/uv.log"
+  printf '%s\n' "$1" > "$T/review-output"
+  fake uv 'printf "%s\n" "$CONFIG__MODEL" > "$T/model"; cat "$T/review-output"'
+  export GITHUB_REPOSITORY=o/r PR_NUM=3 PR_URL=https://pr MODEL=m1
   run "$JM/jm-ai-review"
 }
 
-@test "ai review: a review that worked is not retried" {
+@test "ai review: a successful review calls uv once" {
   review "posted"
   [ "$status" -eq 0 ]
-  [ "$(cat "$T/models")" = "CONFIG__MODEL=m1" ]
+  [ "$(wc -l < "$T/uv.log")" -eq 1 ]
+  [ "$(cat "$T/model")" = "m1" ]
 }
 
-@test "ai review: a failed review is retried once on the fallback model" {
-  review "Failed to review PR" "posted"
-  [ "$status" -eq 0 ]
-  [ "$(cat "$T/models")" = $'CONFIG__MODEL=m1\nCONFIG__MODEL=m2' ]
-  review "Failed to review PR" "Failed to review PR"
+@test "ai review: a failed review calls uv once and reports an error" {
+  review "Failed to review PR"
   [ "$status" -eq 1 ]
-  [[ "$output" == *"::error::PR-Agent failed to review the PR"* ]] || false
+  [ "$(wc -l < "$T/uv.log")" -eq 1 ]
+  [ "${lines[1]}" = "::error::PR-Agent failed to review the PR" ]
 }
 
-@test "ai review: a timeout or usage limit is not retried" {
-  review $'litellm.Timeout\nFailed to review PR'
-  [ "$status" -eq 1 ]
-  [ "$(cat "$T/models")" = "CONFIG__MODEL=m1" ]
-  [[ "$output" == *"fallback not tried"* ]] || false
+@test "ai review: a timeout or usage limit calls uv once and reports an error" {
+  for reason in "litellm.Timeout" "usage limit"; do
+    review "$reason"$'\nFailed to review PR'
+    [ "$status" -eq 1 ]
+    [ "$(wc -l < "$T/uv.log")" -eq 1 ]
+    [ "${lines[2]}" = "::error::PR-Agent failed to review the PR" ]
+  done
 }
 
 @test "shell: collect finds bash, sh and zsh shebangs under the roots, skipping vendored dirs" {

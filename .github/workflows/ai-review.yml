@@ -69,9 +69,6 @@ jobs:
       GITHUB__USER_TOKEN: ${{ github.token }}
       OPENAI__API_BASE: https://opencode.ai/zen/go/v1
       MODEL: openai/deepseek-v4.1-flash
-      # A different upstream, tried only when the primary fails with neither a timeout nor a
-      # usage limit: both bill or hit the same OpenCode Go budget on every model
-      FALLBACK_MODEL: openai/glm-5.3
       CONFIG__FALLBACK_MODELS: '[]'
       # litellm does not know the model, so 64000 is a guess. PR-Agent takes the smaller of the two,
       # and max_model_tokens defaults to 32000, so both are set.
@@ -82,7 +79,7 @@ jobs:
       PR_REVIEWER__MAX_NUMBER_OF_CALLS: '4'
       IGNORE__GLOB: '["**/*.tfstate","**/*.tfstate.backup","**/*.lock","**/*.lockb","**/*.plist","**/*dashboard*.json","**/package-lock.json","**/pnpm-lock.yaml","**/go.sum","**/.terraform.lock.hcl","**/Package.resolved"]'
       # Per attempt, with no retries, so a stalled model costs one timeout and the job fails.
-      CONFIG__AI_TIMEOUT: '300'
+      CONFIG__AI_TIMEOUT: '540'
       CONFIG__NUM_RETRIES: '0'
       CONFIG__RETRY_SAME_MODEL_ON_TIMEOUT: 'false'
     steps:
