@@ -154,7 +154,8 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         if: inputs.package-manager == 'uv'
         with:
-          enable-cache: true
+          # The cache service sits far from the self-hosted VMs; only GitHub-hosted runners use it.
+          enable-cache: ${{ runner.environment == 'github-hosted' }}
 
       - name: mint app token
         id: app
