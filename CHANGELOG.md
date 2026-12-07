@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.8.9](https://github.com/JakobMelchard/.github/compare/v2.8.8...v2.8.9) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update dependency marked to v18.3.0 ([#301](https://github.com/JakobMelchard/.github/issues/301)) ([952c499](https://github.com/JakobMelchard/.github/commit/952c4995d605bd93e49c73f59323e6f49ddd0d6b))
+
 ## [2.8.8](https://github.com/JakobMelchard/.github/compare/v2.8.7...v2.8.8) (2026-12-06)
 
 
