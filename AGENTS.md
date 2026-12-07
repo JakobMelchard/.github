@@ -13,3 +13,7 @@ Rules for agents and contributors working in this repo. Overview and commands: R
 - Pin third-party actions by commit SHA with the version in a trailing comment.
 - A new workflow gets a `smoke-<name>` job in `lint.yml` and a starter in `workflow-templates/` once a release contains it.
 - Callers pin a release tag, never `@main`. Never move a tag by hand; `self-release.yml` moves the major tag.
+- Releases: `self-release.yml` runs release-please and moves the major workflow tag. `config-publish.yml` stages npm publication only on manual opt-in from a `config-v*` tag.
+- Rollback is consumers restoring their previous pinned version; nothing rolls back consumers automatically.
+- `lint.yml` runs actionlint, zizmor, Bats, docs checks, workflow smoke calls and the `hook-consumer` hook tests.
+- Repo settings and labels belong to `JakobMelchard/infra`; rendered scaffolding to `JakobMelchard/template`.
