@@ -83,7 +83,7 @@ jobs:
       CONFIG__NUM_RETRIES: '0'
       CONFIG__RETRY_SAME_MODEL_ON_TIMEOUT: 'false'
     steps:
-      - uses: JakobMelchard/.github/actions/scripts@97e2439fbaec0126e140cf89c2fea8619cd2b685 # v2.8.5
+      - uses: JakobMelchard/.github/actions/scripts@188235c5e314da5ed809fa1fd452100c894fdfb6 # v2.8.9
 
       # Counts ai:pr-agent label events, one per run, since the issues API needs no extra permission
       - name: daily cap
