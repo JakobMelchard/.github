@@ -72,7 +72,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
 
-      - uses: JakobMelchard/.github/actions/scripts@97e2439fbaec0126e140cf89c2fea8619cd2b685 # v2.8.5
+      - uses: JakobMelchard/.github/actions/scripts@188235c5e314da5ed809fa1fd452100c894fdfb6 # v2.8.9
 
       - name: provenance
         # job.workflow_ref and job.workflow_sha are read through toJSON: actionlint's job context lacks them.
