@@ -56,3 +56,17 @@ setup() {
   [ "$status" -ne 0 ]
   [[ "$output" == *"cannot fetch JakobMelchard/r@main"* ]] || false
 }
+
+@test "root: the git top level, or die outside a repo" {
+  mkdir -p "$T/repo/sub"
+  git -C "$T/repo" init -q
+  [ "$(cd "$T/repo/sub" && root)" = "$(git -C "$T/repo" rev-parse --show-toplevel)" ]
+  run bash -c 'cd "$1" && . "$2" && root' _ "$T" "$BIN/lib/common.sh"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"not in a git repo"* ]] || false
+}
+
+@test "settings_json: prints the infra GitHub settings document" {
+  printf '{"repos":{}}\n' > "$GH_FIXTURES/settings.json"
+  [ "$(settings_json)" = '{"repos":{}}' ]
+}
