@@ -56,3 +56,19 @@ setup() {
   [ "$status" -ne 0 ]
   [[ "$output" == *"cannot fetch JakobMelchard/r@main"* ]] || false
 }
+
+@test "root: the git top level, or die outside a repo" {
+  mkdir -p "$T/repo/sub"
+  git -C "$T/repo" init -q
+  [ "$(cd "$T/repo/sub" && root)" = "$(git -C "$T/repo" rev-parse --show-toplevel)" ]
+  # git stops at $T's parent, so this holds even when the tmp dir is inside a checkout
+  ceiling=$(cd "$T/.." && pwd -P)
+  run bash -c 'cd "$1" && . "$2" && GIT_CEILING_DIRECTORIES="$3" root' _ "$T" "$BIN/lib/common.sh" "$ceiling"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"not in a git repo"* ]] || false
+}
+
+@test "settings_json: prints the infra GitHub settings document" {
+  printf '{"repos":{"a/b":{"private":true}}}\n' > "$GH_FIXTURES/settings.json"
+  [ "$(settings_json)" = '{"repos":{"a/b":{"private":true}}}' ]
+}
