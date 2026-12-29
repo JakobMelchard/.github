@@ -6,11 +6,11 @@
     "check": "tsc -p . && prettier --check ."
   },
   "dependencies": {
-    "marked": "18.3.0"
+    "marked": "18.4.4"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
     "prettier": "3.10.3",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }
