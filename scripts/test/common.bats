@@ -68,6 +68,12 @@ setup() {
   [[ "$output" == *"not in a git repo"* ]] || false
 }
 
+@test "org_repos: lists non-archived names sorted, and all names sorted with an argument" {
+  printf '[{"name":"z","isArchived":true},{"name":"b","isArchived":false},{"name":"a","isArchived":false}]\n' > "$GH_FIXTURES/repos.json"
+  [ "$(org_repos)" = "$(printf 'a\nb')" ]
+  [ "$(org_repos all)" = "$(printf 'a\nb\nz')" ]
+}
+
 @test "settings_json: prints the infra GitHub settings document" {
   printf '{"repos":{"a/b":{"private":true}}}\n' > "$GH_FIXTURES/settings.json"
   [ "$(settings_json)" = '{"repos":{"a/b":{"private":true}}}' ]
